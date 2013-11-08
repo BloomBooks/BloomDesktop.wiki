@@ -5,6 +5,7 @@
 Run the following commands:
 
       git clone https://github.com/BloomBooks/BloomDesktop.git
+      cd BloomDesktop
       git config remote.origin.pushurl git@github.com:<githubusername>/BloomDesktop.git
 
 * Configure your local repo so that you get notified about whitespace problems when you try to commit:
