@@ -26,7 +26,7 @@ It's easiest if you work on a topic branch. To make it easier to find your topic
     git add mynewfile
     git commit -m "Implement new feature foo"
     # upload to your forked repo
-    git push origin feature/ImplementFoo:feature/ImplementFoo
+    git push origin feature/ImplementFoo
 
 Once you pushed your change to your forked repo on GitHub you can create a pull request on the github page of your forked repo: in the right column click on **Pull Requests**, then click the button **New pull request**.
 
