@@ -18,6 +18,8 @@ If the build fails for other various reasons you can rebuild.
 
 * **"retest this please"** to start a new build
 
+If a pull request of a team member should not trigger a build, the phrase **"skip ci"** can be included in the pull request message.
+
 ## What happens
 
 The following illustration illustrates what happens after a pull request gets created or updated:
