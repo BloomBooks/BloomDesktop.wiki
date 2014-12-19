@@ -6,7 +6,7 @@ At the time of this writing only pull requests on the BloomDesktop repo have pre
 
 ## Controlling builds
 
-A pull request created or updated by a member of the _Bloom_ GitHub group/organisation will automatically trigger a build. For other contributors a member of the team needs to kick off a build by adding a comment to the pull request.
+A pull request created or updated by a member of the _Bloom_ GitHub group/organisation will automatically trigger a build. For other contributors a member of the team needs to kick off a build by adding a comment to the pull request:
 
 * **"ok to test"** to accept this pull request for building/testing
 
@@ -14,7 +14,7 @@ A pull request created or updated by a member of the _Bloom_ GitHub group/organi
 
 * **"add to whitelist"** to add the author to the whitelist
 
-If the build fails for other various reasons you can rebuild.
+If the build fails for other various reasons you can rebuild:
 
 * **"retest this please"** to start a new build
 
