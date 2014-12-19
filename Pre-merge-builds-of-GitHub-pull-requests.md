@@ -20,6 +20,10 @@ If the build fails for other various reasons you can rebuild.
 
 ## What happens
 
+The following illustration illustrates what happens after a pull request gets created or updated:
+
+[[GitHubBloomBuildFlow.bmp]]
+
 A new or updated pull request triggers the job _GitHub-Bloom-Wrapper-debug_ on Jenkins which kicks off a Windows (_GitHub-Bloom-Win32-PR-debug_) and a Linux build (_GitHub-Bloom-Linux-any-PR-debug_). 
 
 After these are finished the unit tests are run by separate jobs: _GitHub-Bloom-Linux-any-PR-debug-Tests_ and _Bloom-Win32-default-debug-Tests_. 
