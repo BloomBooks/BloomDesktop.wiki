@@ -23,7 +23,18 @@ Start a package build on the internal Jenkins by opening the build job page and 
 
 ## Mark the Jenkins build
 
+After the package build on Jenkins is finished, open the details page of this build and click "Add description". Enter the description: "<span style="background-color:yellow">Package 3.0.358 (Beta 4)</span>" (of course adjusting the build number (358) and beta version (Beta 4)). Click Submit, then "Keep this build forever"
+
 ## Sign package
 
+Run the following command to download the artifacts of the package build, sign them and upload them to the repo, in the example below to pso-experimental:
+
+    releasepackage --component experimental --repo pso bloom
 
 ## Tag source code
+
+Tag the source code at the commit the package was built with (42b1bd for package bloom-desktop_3.0.358.42b1bd) and push that to GitHub:
+
+    git fetch origin
+    git tag -a -m "Bloom 3.0 Beta-4 release (Linux)" bloom-3.0-linux-beta-4 42b1bd
+    git push origin bloom-3.0-linux-beta-4
