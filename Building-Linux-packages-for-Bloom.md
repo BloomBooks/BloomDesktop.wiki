@@ -29,11 +29,11 @@ After the package build on Jenkins is finished, open the details page of this bu
 
 Run the following command to download the artifacts of the package build, sign them and upload them to the repo, in the example below to pso-experimental:
 
-    releasepackage --component experimental --repo pso bloom
+    path/to/releasepackage --component experimental --repo pso bloom
 
 ## Tag source code
 
-Tag the source code at the commit the package was built with (42b1bd for package bloom-desktop_3.0.358.42b1bd) and push that to GitHub:
+Tag the source code at the commit the package was built with (`42b1bd` for package `bloom-desktop_3.0.358.42b1bd`) and push that to GitHub:
 
     git fetch origin
     git tag -a -m "Bloom 3.0 Beta-4 release (Linux)" bloom-3.0-linux-beta-4 42b1bd
