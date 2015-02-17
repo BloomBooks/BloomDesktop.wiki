@@ -11,6 +11,14 @@ You'll need a login on the internal Jenkins, together with the permissions to tr
 
 Download the [releasepackage](https://github.com/sillsdev/FwSupportTools/raw/develop/packaging/pbuilder/releasepackage) script as well as the [sample config file](https://github.com/sillsdev/FwSupportTools/raw/develop/packaging/pbuilder/releasepackage.config.sample). Rename the sample config file to `releasepackage.config` and insert the correct values.
 
+DEBSIGNKEY contains the gpg key that should be used to sign the packages. You can probably find it by running `gpg --list-secret-keys | grep sec`. This lists something like:
+
+    sec   2048R/12345678 2011-09-14
+
+You want the part after the slash, e.g. in this case it would be: `DEBSIGNKEY=-k12345678`.
+
+
+
 ## Check dependencies
 
 Before starting a package build, check the dependencies on TC and make sure that the tags on the dependent jobs are at the correct build.
