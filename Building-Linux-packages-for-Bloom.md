@@ -1,13 +1,13 @@
 Building packages for Bloom is a semi-automated process. The packages itself can be built on the internal Jenkins server, but then need to be signed and uploaded manually.
 
-There are currently two job on the internal Jenkins server that build Bloom packages:
+There are currently two jobs on the **internal** Jenkins server that build Bloom packages:
 
 * `Bloom_Packaging-Linux-all-3.0-release` builds the Version3.0 branch (package name: _bloom-desktop_)
 * `Bloom_Packaging-Linux-all-master-release` builds the master branch (package name: _bloom-desktop-unstable_)
 
 ## Prerequisites
 
-You'll need a login on the internal Jenkins, together with the permissions to trigger a build for the Bloom package jobs. You'll also need the permission to upload a package to llso or pso.
+You'll need a login on the **internal** Jenkins, together with the permissions to trigger a build for the Bloom package jobs. You'll also need the permission to upload a package to llso or pso.
 
 Download the [releasepackage](https://github.com/sillsdev/FwSupportTools/raw/develop/packaging/pbuilder/releasepackage) script as well as the [sample config file](https://github.com/sillsdev/FwSupportTools/raw/develop/packaging/pbuilder/releasepackage.config.sample). Rename the sample config file to `releasepackage.config` and insert the correct values.
 
