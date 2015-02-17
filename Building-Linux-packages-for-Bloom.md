@@ -39,6 +39,8 @@ Run the following command to download the artifacts of the package build, sign t
 
     path/to/releasepackage --component experimental --repo pso bloom
 
+(This is the releasepackage file that you downloaded earlier.  You need to make it executable first by something like "chmod +x path/to/releasepackage".)
+
 ## Tag source code
 
 Tag the source code at the commit the package was built with (`42b1bd` for package `bloom-desktop_3.0.358.42b1bd`) and push that to GitHub:
