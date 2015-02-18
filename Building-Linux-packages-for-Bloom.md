@@ -48,3 +48,7 @@ Tag the source code at the commit the package was built with (`42b1bd` for packa
     git fetch origin
     git tag -a -m "Bloom 3.0 Beta-4 release (Linux)" bloom-3.0-linux-beta-4 42b1bd
     git push origin bloom-3.0-linux-beta-4
+
+## Create a release on GitHub
+
+Open the releases (tags) page on [GitHub](https://github.com/BloomBooks/BloomDesktop/releases). Click on the newly created tag and then on the `Edit Tag` button. Enter a release title (`Bloom 3.0 (Beta 4) for Linux`), write a description, and for a beta version check the `This is a pre-release` checkbox.
