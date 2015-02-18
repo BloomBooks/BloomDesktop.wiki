@@ -31,7 +31,7 @@ Start a package build on the internal Jenkins by opening the build job page and 
 
 ## Mark the Jenkins build
 
-After the package build on Jenkins is finished, open the details page of this build and click "Add description". Enter the description: "<span style="background-color:yellow">Package 3.0.358 (Beta 4)</span>" (of course adjusting the build number (358) and beta version (Beta 4)). Click Submit, then "Keep this build forever"
+After the package build on Jenkins is finished, open the details page of this build and click "Add description". Enter the description: `<span style="background-color:yellow">Package 3.0.358 (Beta 4)</span>` (of course adjusting the build number (358) and beta version (Beta 4)). Click Submit, then "Keep this build forever"
 
 ## Sign package
 
