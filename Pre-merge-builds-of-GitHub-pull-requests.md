@@ -48,8 +48,8 @@ I recommend to look at the _Console Output_ of the linked trigger job (_GitHub-B
     Waiting for the completion of GitHub-Bloom-Win32-PR-debug
     GitHub-Bloom-Win32-PR-debug #221 completed. Result was SUCCESS
     Waiting for the completion of GitHub-Bloom-Linux-any-PR--JSTests
-    GitHub-Bloom-Linux-any-PR--JSTests #41 completed. Result was SUCCESS
+    GitHub-Bloom-Linux-any-PR--JSTests #41 completed. Result was UNSTABLE
     Build step 'Trigger/call builds on other projects' marked build as failure
     ...
 
-If you follow the link to the failed job and look at the console output of that you'll be able to see why the build failed.
+If you follow the link to the failed job and look at the console output of that you'll be able to see why the build failed. `UNSTABLE` means that there are test failures, `FAILURE` means that the build itself failed, i.e. compiling of the code failed or some other problem occured.
