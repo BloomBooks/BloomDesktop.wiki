@@ -39,7 +39,7 @@ Run the following command to download the artifacts of the package build, sign t
 
     path/to/releasepackage --component experimental --repo pso bloom
 
-(This is the releasepackage file that you downloaded earlier.  You need to make it executable first by something like "chmod +x path/to/releasepackage".)
+(This is the releasepackage file that you downloaded earlier.  You need to make it executable first by something like `chmod +x path/to/releasepackage`.)
 
 ## Tag source code
 
