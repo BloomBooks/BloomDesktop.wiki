@@ -68,3 +68,25 @@ You **don't** want to check in `NuGet.exe` (it'll get downloaded automatically a
 
     .nuget/NuGet.exe
     packages/
+
+## NUnit
+
+A unit test project that uses NUnit should use the `NUnit` nuget package. This will add the necessary reference to `nunit.framework.dll`.
+
+The project should also include the `NUnit.Runners.Net4` nuget package. This provides `nunit-console` and thus makes it possible to run the unit tests without requiring a separately installed version of NUnit. This is helpful for automated builds. Recently I wasn't successful in adding the `NUnit.Runners.Net4` package through MonoDevelop, so I ended up adding the line
+
+    <package id="NUnit.Runners.Net4" version="2.6.3" targetFramework="net40" />
+
+to `packages.config` manually:
+
+	<?xml version="1.0" encoding="utf-8"?>
+	<packages>
+	  <package id="NUnit" version="2.6.4" targetFramework="net40" />
+	  <package id="NUnit.Runners.Net4" version="2.6.3" targetFramework="net40" />
+	</packages>
+
+The `NUnit.Runners.Net4` package should be added to every unit test project so that the order in which the projects build doesn't matter. The first project that includes this package will cause the download, after that `nunit-console` is available in all other projects as well.
+
+NUnit can be run by using the following path:
+
+    packages/NUnit.Runners.Net4.2.6.3/tools/nunit-console.exe
