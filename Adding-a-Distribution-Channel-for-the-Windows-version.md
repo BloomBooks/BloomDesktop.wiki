@@ -4,16 +4,17 @@ Bloom uses [Squirrel](https://github.com/Squirrel/Squirrel.Windows) to create nu
 
 Steps:
 
-1. Find an existing configuration that is close to what you want, and duplicate it.
-1. Set the version control branch, if needed
+1. On S3, in the bloomlibrary.org/channels folder, find and copy an existing UpgradeTable&lt;channel&gt;.txt, setting the copy to use the new channel name. Edit the file so its contents also reference the new channel name.
+1. On SIL's TeamCity, find an existing configuration that is close to what you want, and duplicate it.
+1. Modify the version control branch, if needed
 1. Under triggers, turn off any triggers you don't want (e.g. version control)
 1. Under "Build Settings", go to the "MSBUILD" step and edit it. Change the two parameters to:
 
     `/property:BuildConfigurationID=<the id of your new configuration>`
     `/property:channel=<the name of the channel you want>`
 
+1. Consider if you want to reset the build counter.
+
 1. Build it twice. The first time will fail during "releasify" stage, presumably because it can't find a previous build from which to make a delta. The second time, it may take a long time (took 15 minutes just now).
 
 The build process will also create a new "downloadPointers_&lt;channel&gt;.htm" file on S3. Include that file in an iframe in whatever page people will be looking for this channel. Each time the channel is built, that file will be updated to point to the new installer.
-
-TODO: Say something about about http://bloomlibrary.org/channels/SquirrelUpgradeTable.txt
