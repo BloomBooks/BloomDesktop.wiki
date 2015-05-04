@@ -14,9 +14,10 @@ project file (although this is not required) - in this document we assume those 
 The `build/NuGet.targets` file contains a `RestorePackages` target as well as some additional targets that
 will be called automatically to download `NuGet.exe` etc.
 
-In your msbuild project file, add a property `SolutionPath` that contains the full path and name of your
+In your msbuild project file, include `NuGet.targets` and add a property `SolutionPath` that contains the full path and name of your
 solution, e.g.
 
+    <Import Project="NuGet.targets"/>
     <PropertyGroup>
         <SolutionPath>$(RootDir)/$(Solution)</SolutionPath>
     </PropertyGroup>
