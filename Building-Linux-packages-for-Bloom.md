@@ -15,7 +15,7 @@ DEBSIGNKEY specifies the gpg key that should be used to sign the packages. You c
 
     sec   2048R/12345678 2011-09-14
 
-You want the part after the slash, e.g. in this case it would be: `DEBSIGNKEY=-k12345678`.
+You want the part after the slash, e.g. in this case it would be: `DEBSIGNKEY=12345678`.
 
 
 
