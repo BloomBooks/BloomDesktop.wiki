@@ -37,7 +37,7 @@ After the package build on Jenkins is finished, open the details page of this bu
 
 Run the following command to download the artifacts of the package build, sign them and upload them to the repo, in the example below to pso-experimental:
 
-    path/to/releasepackage --component experimental --repo pso bloom
+    path/to/releasepackage --component experimental --build 374 --repo pso bloom
 
 (This is the releasepackage file that you downloaded earlier.  You need to make it executable first by something like `chmod +x path/to/releasepackage`.)
 
