@@ -12,7 +12,7 @@ The build number comes from one of the several Teamcity configurations that buil
 This helps us identify the channel when looking at analytics. If we see 3.2.112, we know that was a beta version.
 
 #Publishing a new build of an existing version
-If you're just pushing out a bug fix on a version+channel that already has a Teamcity Configuration, you usually don't have to do anything except run the configuration. Teamcity will automatically increment the build number, compile, test, make full and delta nuget packages, push them to S3, and update the web site.
+If you're just pushing out a bug fix on a version+channel that already has a Teamcity Configuration, you usually don't have to do anything except run the configuration. Teamcity will automatically increment the build number, compile, test, make full and delta nuget packages, push them to S3, and update the web site. However, you should check the dependencies: if for example you want to push out a fix that was made in libpalaso, you may need to move the "bloom-x.y" tag on the libpalaso build configuration in order to get it into the new build.
 
 #Setting up a Teamcity Configuration to publish a new release
 Usually, we just reuse the TeamCity build configuration that we used for the previous Stable Release.
