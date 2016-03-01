@@ -1,5 +1,7 @@
 #Channels and Version Numbers
-Bloom's version numbers are major.minor.build.  This doesn't have an api, it isn't a library, so we don't stick to a semver way of numbering.
+There are normally 3 versions of Bloom active at any one time: Release, Beta, and Alpha. Release and Beta versions live on branches named after their version number; the branch names do not reflect the state they are in. So for example today Bloom 3.5, branch name "Version3.5", just went from beta to release; this did not involve any changes in the source repository at all; the graduation from beta to release happens by virtue of a single parameter, channel, given as an argument to MSBUILD on TeamCity. That change effects things like the installer name, where it shows up on the download page, and what update channel it is on (more below on channels). The alpha version is just the master branch. It is built continuously; testers get updates about 20 minutes after a fix/feature branch is merged into master.
+
+Bloom's version numbers are major.minor.build.  Bloom doesn't have an api, it isn't a library, so we don't stick to a semver way of numbering.
 
 The major.minor part needs to be updated in the build/build.proj file. 
 
@@ -7,26 +9,51 @@ The build number comes from one of the several Teamcity configurations that buil
 * SHRP (SIL-LEAD) releases start with 2000
 * Alpha builds start with 1000
 * Beta builds start with 100
+* Beta internal builds start with 200
 * Release builds start with 0
 
-This helps us identify the channel when looking at analytics. If we see 3.2.112, we know that was a beta version.
+This helps us identify the channel when looking at bug reports and analytics. If we see 3.2.112, we know that was a beta version.
 
 #Publishing a new build of an existing version
 If you're just pushing out a bug fix on a version+channel that already has a Teamcity Configuration, you usually don't have to do anything except run the configuration. Teamcity will automatically increment the build number, compile, test, make full and delta nuget packages, push them to S3, and update the web site. However, you should check the dependencies: if for example you want to push out a fix that was made in libpalaso, you may need to move the "bloom-x.y" tag on the libpalaso build configuration in order to get it into the new build.
 
 #Setting up a Teamcity Configuration to publish a new release
-Usually, we just reuse the TeamCity build configuration that we used for the previous Stable Release.
+When we do a new release, we need to promote the alpha and beta:
+
+beta on VersionX.Y --> release still on VersionX.Y branch
+alpha on master --> beta on VersionX.Y+1 branch
+
+To do this, we have (as of this writing) three TeamCity configurations that need attention:
+
+###Continuous 
+
+This configuration only needs its build counter reset to 1000. It will start emitting builds with the new versinon number by virtue of an update build.csproj commit.
+
+###Release Publish 
+
+All it needs is what the previous beta had, plus:
+* build number reset to 0
+* channel property argument to msbuild set to ""
+
+###Beta Internal and Beta Publish
+This is the one that takes time:
+* same build steps and dependencies as Continuous 
+* appropriate starting build numbers (e.g. 100 or 200)
+* appropriate channel property argument to msbuild (e.g. "beta" or "betaInternal")
+* every dependency tagged with a new tag, so that dependency changes will be ignored unless we explicitly include them
+* pointing at the new version branch
+
+There are three approaches you might follow to make the needed configurations. One approach would be to start from scratch and make the TeamCity configurations you need. That'd be error prone and waste of time. A second approach is to take the existing configuration of the same channel, and modify it for the new channel. The downside of this is that if the build steps have changed in the version you are promoting from alpha to beta, or beta to release, you'll need to copy those in on by one. That's error prone.
+
+The third approach is to promote the configurations. Start by taking the current "beta publish" and renaming it "release publish", and changing the channel argument to msbuild. Next, make a copy of continuous, name it "beta internal X.Y", and then make the needed changes. Once that builds and you're happy with the results, copy it to "beta publish X.Y" and change the channel argument to msbuild.
+
+# Notes on various steps
 
 ## Build Counter
-Reset it to 0
-
-##Version Control
-Detach the existing VCS root, which is pointing at the previous stable version. Then attach to the existing VCS root that points to the existing beta, which you are now promoting to stable.
-
-When it comes time to make a new Stable Release build, we already have a branch for that release. Note that we typically elevate the existing alpha to beta at the same time. Since our betas have labeled branches (while alphas come off of master), we often introduce a new branch for the beta at this point.
+This is on the first screen of configuration setup.
 
 ##Pinning Dependencies
-At the point that we go stable, if we haven't already pinned dependencies for this branch, we need to do it now. Having everything pinned allows us to push out hot fixes later  without worrying which dependencies might have changed.
+Normally, we do our pinning when a version goes beta. If we haven't already pinned dependencies and are going release, then we need to do it now. Having everything pinned allows us to push out hot fixes later  without worrying which dependencies might have changed.
 
 Note: This doesn't protect us from getting newer versions of dependencies that come in from Nuget.
 
@@ -46,3 +73,5 @@ If you're reusing an existing Stable Release Publish TC Configuration, the msbui
 Check the build/build.csproj file and ensure that the version number is set correctly:
 
     <CreateProperty Value="3.3.$(BuildCounter)">
+
+Once you've added a branch tag for the new beta, make sure to commit to master an updated assembly.cs and build.csproj for the next version.
