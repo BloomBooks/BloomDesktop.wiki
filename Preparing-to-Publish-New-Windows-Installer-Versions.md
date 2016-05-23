@@ -27,7 +27,7 @@ To do this, we have (as of this writing) three TeamCity configurations that need
 
 ###Continuous 
 
-This configuration only needs its build counter reset to 1000. It will start emitting builds with the new versinon number by virtue of an update build.csproj commit.
+This configuration only needs its build counter reset to 1000. It will start emitting builds with the new versinon number by virtue of an update build.csproj commit. (Make sure you change the version number in build/Bloom.proj and commit before you do this!)
 
 ###Release Publish 
 
