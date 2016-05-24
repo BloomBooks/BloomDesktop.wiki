@@ -82,6 +82,7 @@ Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to reles
 1. Move Bloom 3.5 Publish Release build to Retirement
 2. Rename Bloom 3.6 Publish - BETA to Bloom 3.6 Publish Release
 3. in Bloom 3.6 Publish Release,
+
   a. Set build counter to 0.
   b. In fourth build step (MSBuild), set /property:channel to "" and /property:BuildConfigurationID=Bloom36Publish
   
@@ -91,6 +92,7 @@ Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to reles
 6. Copy Bloom-Default-Continuous to Bloom BETA internal 3.7.
 7. For each dependency of Bloom BETA internal 3.7, create a label bloom-3.7 on the latest build
 8. In Bloom BETA internal 3.7.
+
   a. Set build counter to 200
   b. Alter all dependencies to 'latest build with label bloom-3.7'
   c. Remove automatic build triggers
@@ -99,6 +101,7 @@ Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to reles
   
 9. Copy Bloom BETA internal 3.7 to Publish/Bloom 3.7 Publish - BETA
 10. In Bloom 3.7 Publish - BETA
+
   a. Set build-counter to 100
   b. In fourth build step (MSBuild), set /property:channel=Beta
 11. In Bloom-master-continuous, reset build counter to 1000.
