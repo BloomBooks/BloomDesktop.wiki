@@ -78,6 +78,7 @@ Once you've added a branch tag for the new beta, make sure to commit to master a
 
 ##Summary
 Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to relese, 3.7 to beta, and make master 3.8:
+
 1. Move Bloom 3.5 Publish Release build to Retirement
 2. Rename Bloom 3.6 Publish - BETA to Bloom 3.6 Publish Release
 3. in Bloom 3.6 Publish Release,
