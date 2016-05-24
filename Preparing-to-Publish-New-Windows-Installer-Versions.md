@@ -83,8 +83,8 @@ Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to reles
 2. Rename Bloom 3.6 Publish - BETA to Bloom 3.6 Publish Release
 3. in Bloom 3.6 Publish Release,
 
-  a. Set build counter to 0.
-  b. In fourth build step (MSBuild), set /property:channel to "" and /property:BuildConfigurationID=Bloom36Publish
+  * Set build counter to 0.
+  * In fourth build step (MSBuild), set /property:channel to "" and /property:BuildConfigurationID=Bloom36Publish
   
 4. Create branch 3.7 from current master. Run npm shrinkwrap. Commit and push to origin.
 
@@ -93,17 +93,16 @@ Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to reles
 7. For each dependency of Bloom BETA internal 3.7, create a label bloom-3.7 on the latest build
 8. In Bloom BETA internal 3.7.
 
-  a. Set build counter to 200
-  b. Alter all dependencies to 'latest build with label bloom-3.7'
-  c. Remove automatic build triggers
-  d. In fourth build step (MSBuild), set /property:channel=BetaInternal and /property:BuildConfigurationID=Bloom_Publish_Beta
-  e. Change Version control settings so it builds from 3.7 branch
+  * Set build counter to 200
+  * Alter all dependencies to 'latest build with label bloom-3.7'
+  * Remove automatic build triggers
+  * In fourth build step (MSBuild), set /property:channel=BetaInternal and /property:BuildConfigurationID=Bloom_Publish_Beta
+  * Change Version control settings so it builds from 3.7 branch
   
 9. Copy Bloom BETA internal 3.7 to Publish/Bloom 3.7 Publish - BETA
 10. In Bloom 3.7 Publish - BETA
-
-  a. Set build-counter to 100
-  b. In fourth build step (MSBuild), set /property:channel=Beta
+  * Set build-counter to 100
+  * In fourth build step (MSBuild), set /property:channel=Beta
 11. In Bloom-master-continuous, reset build counter to 1000.
 12. Modify Bloom.proj so version number is 3.8. Commit and push. (If a build is happening already, cancel it to prevent a new 3.7.1000)
 13. Kick of all builds and debug
