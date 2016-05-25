@@ -61,6 +61,8 @@ We don't use the "pin" feature exactly, as that isn't specific to Bloom or to a 
 
 ![](http://i.imgur.com/1nJa65h.png)
 
+Adding a tag is sufficient to prevent a build from being deleted by automatic cleanup, as long as the project (and its parents) don't override the cleanup rule specified in the root of our TeamCity Projects tree, "Prevent dependency artifacts cleanup"
+
 ##msbuild parameters
 
 If you're reusing an existing Stable Release Publish TC Configuration, the msbuild parameters are already correct. They should be:
