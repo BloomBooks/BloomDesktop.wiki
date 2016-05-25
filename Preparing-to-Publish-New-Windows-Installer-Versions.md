@@ -80,16 +80,16 @@ Once you've added a branch tag for the new beta, make sure to commit to master a
 Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to relese, 3.7 to beta, and make master 3.8:
 
 1. Move Bloom 3.5 Publish Release build to Retirement
-2. Rename Bloom 3.6 Publish - BETA to Bloom 3.6 Publish Release
+2. Rename Bloom 3.6 Publish - BETA to Bloom 3.6 Publish Release (and set ID Bloom36Publish)
 3. in Bloom 3.6 Publish Release,
 
   * Set build counter to 0.
   * In fourth build step (MSBuild), set /property:channel to "" and /property:BuildConfigurationID=Bloom36Publish
   
-4. Create branch 3.7 from current master. Run npm shrinkwrap. Commit and push to origin.
+4. Create branch 3.7 from current master. Run npm shrinkwrap. Commit and push to origin. On master, do a null merge (git merge -s ours Version3.7) so future merges will not pull the shrinkwrap file into master.
 
 5. Move Bloom BETA Internal 3.6 to Retirement
-6. Copy Bloom-Default-Continuous to Bloom BETA internal 3.7.
+6. Copy Bloom-Default-Continuous to Bloom BETA internal 3.7. Adjust build ID to Bloom_Publish_Beta.
 7. For each dependency of Bloom BETA internal 3.7, create a label bloom-3.7 on the latest build
 8. In Bloom BETA internal 3.7.
 
