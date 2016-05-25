@@ -100,11 +100,11 @@ Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to reles
   * Remove automatic build triggers
   * In fourth build step (MSBuild), set /property:channel=BetaInternal and /property:BuildConfigurationID=Bloom_Publish_Beta
   * Change Version control settings so it builds from 3.7 branch
-  
-9. Copy Bloom BETA internal 3.7 to Publish/Bloom 3.7 Publish - BETA
+8. Generate modified getDependencies for Windows and Linux in 3.7 branch, check in, then do null merge so these changes do NOT get merged into master. Push.
+9. Copy Bloom BETA internal 3.7 to Publish/Bloom 3.7 Publish - BETA and set ID to Bloom_Publish_Beta3_7
 10. In Bloom 3.7 Publish - BETA
   * Set build-counter to 100
-  * In fourth build step (MSBuild), set /property:channel=Beta
+  * In fourth build step (MSBuild), set /property:channel=Beta and /property:BuildConfigurationID="Bloom_Publish_Beta3_7"
 11. In Bloom-master-continuous, reset build counter to 1000.
 12. Modify Bloom.proj so version number is 3.8. Commit and push. (If a build is happening already, cancel it to prevent a new 3.7.1000)
 13. Kick of all builds and debug
