@@ -14,6 +14,9 @@ Run the following command:
 
       git config core.whitespace space-before-tab,indent-with-non-tab,blank-at-eol,tabwidth=4
 
+## Tools
+Our preference is to use Visual Studio Code to edit everything in the BloomBrowserUI folder (the Browser-based parts of Bloom's UI, in various web languages). You should install the tslint extension using ctrl-P, then type "ext install tslint". This will give warnings when you fail to follow our typescript coding standard.
+
 ## Workflow
 ### Creating the change and pull request
 
