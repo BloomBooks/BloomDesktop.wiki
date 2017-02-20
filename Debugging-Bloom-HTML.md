@@ -1,7 +1,7 @@
 # Using a browser
 The simplest way to something that is going on in Bloom's embedded browser is to right-click the page and choose "Open Page in Firefox". You can then use all of Firefox's debugging tools. You can also copy the URL and paste it into another browser (we often find Chrome's debugger works better).
 # Debugging in VSCode
-Make sure your root folder is src/BloomBrowserUI. This will activate some debugging tools the team has configured (in src/BloomBrowserUI/.vscode/launch.json. Won't work with any other root folder (unless you copy it there).
+Make sure your root folder is src/BloomBrowserUI. This will activate some debugging tools the team has configured (in src/BloomBrowserUI/.vscode/launch.json). Won't work with any other root folder (unless you copy it there).
 
 Go to the debug tab in VSCode (4th icon in the black bar on the left). In the debug toolbar you should see a green triangle and next to it a combo box. If all is well it should contain options like "Launch in Firefox" and "Launch in Chrome". These will open a new window with the same contents as the current page showing in Bloom. You should be able to set breakpoints in VSCode, and generally use its tools.
 # Hints
