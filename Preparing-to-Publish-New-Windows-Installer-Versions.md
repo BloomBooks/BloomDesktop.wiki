@@ -78,15 +78,15 @@ Check the build/build.csproj file and ensure that the version number is set corr
 
 Once you've added a branch tag for the new beta, make sure to commit to master an updated assembly.cs and build.csproj for the next version.
 
-##Summary
+## Summary
 Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to relese, 3.7 to beta, and make master 3.8:
 
 1. Move Bloom 3.5 Publish Release build to Retirement
 2. Rename Bloom 3.6 Publish - BETA to Bloom 3.6 Publish Release (and set ID Bloom36Publish)
 3. in Bloom 3.6 Publish Release,
 
-  * Set build counter to 0.
-  * In fourth build step (MSBuild), set /property:channel to "" and /property:BuildConfigurationID=Bloom36Publish
+    * Set build counter to 0.
+    * In fourth build step (MSBuild), set /property:channel to "" and /property:BuildConfigurationID=Bloom36Publish
   
 4. Create branch 3.7 from current master. Run npm shrinkwrap. Commit and push to origin. On master, do a null merge (git merge -s ours Version3.7) so future merges will not pull the shrinkwrap file into master.
 
@@ -95,16 +95,16 @@ Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to reles
 7. For each dependency of Bloom BETA internal 3.7, create a label bloom-3.7 on the latest build
 8. In Bloom BETA internal 3.7.
 
-  * Set build counter to 200
-  * Alter all dependencies to 'latest build with label bloom-3.7'
-  * Remove automatic build triggers
-  * In fourth build step (MSBuild), set /property:channel=BetaInternal and /property:BuildConfigurationID=Bloom_Publish_Beta
-  * Change Version control settings so it builds from 3.7 branch
+    * Set build counter to 200
+    * Alter all dependencies to 'latest build with label bloom-3.7'
+    * Remove automatic build triggers
+    * In fourth build step (MSBuild), set /property:channel=BetaInternal and /property:BuildConfigurationID=Bloom_Publish_Beta
+    * Change Version control settings so it builds from 3.7 branch
 8. Generate modified getDependencies for Windows and Linux in 3.7 branch, check in, then do null merge so these changes do NOT get merged into master. Push.
 9. Copy Bloom BETA internal 3.7 to Publish/Bloom 3.7 Publish - BETA and set ID to Bloom_Publish_Beta3_7
 10. In Bloom 3.7 Publish - BETA
-  * Set build-counter to 100
-  * In fourth build step (MSBuild), set /property:channel=Beta and /property:BuildConfigurationID="Bloom_Publish_Beta3_7"
+    * Set build-counter to 100
+    * In fourth build step (MSBuild), set /property:channel=Beta and /property:BuildConfigurationID="Bloom_Publish_Beta3_7"
 11. In Bloom-master-continuous, reset build counter to 1000.
 12. Modify Bloom.proj so version number is 3.8. Commit and push. (If a build is happening already, cancel it to prevent a new 3.7.1000)
 13. Kick of all builds and debug
