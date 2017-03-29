@@ -1,4 +1,4 @@
-#Channels and Version Numbers
+# Channels and Version Numbers
 There are normally 3 versions of Bloom active at any one time: Release, Beta, and Alpha. Release and Beta versions live on branches named after their version number; the branch names do not reflect the state they are in. So for example today Bloom 3.5, branch name "Version3.5", just went from beta to release; this did not involve any changes in the source repository at all; the graduation from beta to release happens by virtue of a single parameter, channel, given as an argument to MSBUILD on TeamCity. That change effects things like the installer name, where it shows up on the download page, and what update channel it is on (more below on channels). The alpha version is just the master branch. It is built continuously; testers get updates about 20 minutes after a fix/feature branch is merged into master.
 
 Bloom's version numbers are major.minor.build.  Bloom doesn't have an api, it isn't a library, so we don't stick to a semver way of numbering.
@@ -14,10 +14,10 @@ The build number comes from one of the several Teamcity configurations that buil
 
 This helps us identify the channel when looking at bug reports and analytics. If we see 3.2.112, we know that was a beta version.
 
-#Publishing a new build of an existing version
+# Publishing a new build of an existing version
 If you're just pushing out a bug fix on a version+channel that already has a Teamcity Configuration, you usually don't have to do anything except run the configuration. Teamcity will automatically increment the build number, compile, test, make full and delta nuget packages, push them to S3, and update the web site. However, you should check the dependencies: if for example you want to push out a fix that was made in libpalaso, you may need to move the "bloom-x.y" tag on the libpalaso build configuration in order to get it into the new build.
 
-#Setting up a Teamcity Configuration to publish a new release
+# Setting up a Teamcity Configuration to publish a new release
 When we do a new release, we need to promote the alpha and beta:
 
 beta on VersionX.Y --> release still on VersionX.Y branch
@@ -25,17 +25,17 @@ alpha on master --> beta on VersionX.Y+1 branch
 
 To do this, we have (as of this writing) three TeamCity configurations that need attention:
 
-###Continuous 
+### Continuous 
 
 This configuration only needs its build counter reset to 1000. It will start emitting builds with the new versinon number by virtue of an update build.csproj commit. (Make sure you change the version number in build/Bloom.proj and commit before you do this!)
 
-###Release Publish 
+### Release Publish 
 
 All it needs is what the previous beta had, plus:
 * build number reset to 0
 * channel property argument to msbuild set to ""
 
-###Beta Internal and Beta Publish
+### Beta Internal and Beta Publish
 This is the one that takes time:
 * same build steps and dependencies as Continuous 
 * appropriate starting build numbers (e.g. 100 or 200)
@@ -52,7 +52,7 @@ The third approach is to promote the configurations. Start by taking the current
 ## Build Counter
 This is on the first screen of configuration setup.
 
-##Pinning Dependencies
+## Pinning Dependencies
 Normally, we do our pinning when a version goes beta. If we haven't already pinned dependencies and are going release, then we need to do it now. Having everything pinned allows us to push out hot fixes later  without worrying which dependencies might have changed.
 
 Note: This doesn't protect us from getting newer versions of dependencies that come in from Nuget.
@@ -63,14 +63,14 @@ We don't use the "pin" feature exactly, as that isn't specific to Bloom or to a 
 
 Adding a tag is sufficient to prevent a build from being deleted by automatic cleanup, as long as the project (and its parents) don't override the cleanup rule specified in the root of our TeamCity Projects tree, "Prevent dependency artifacts cleanup"
 
-##msbuild parameters
+## msbuild parameters
 
 If you're reusing an existing Stable Release Publish TC Configuration, the msbuild parameters are already correct. They should be:
 
     /property:BuildConfigurationID=Bloom_ReleasePublish
     /property:channel=""
 
-##Build Version
+## Build Version
 
 Check the build/build.csproj file and ensure that the version number is set correctly:
 
