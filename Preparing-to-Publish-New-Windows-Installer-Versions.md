@@ -6,10 +6,11 @@ Bloom's version numbers are major.minor.build.  Bloom doesn't have an api, it is
 The major.minor part needs to be updated in the build/build.proj file. 
 
 The build number comes from one of the several Teamcity configurations that build and publish installers:
-* SHRP (SIL-LEAD) releases start with 2000
+* SHRP (SIL-LEAD) and REACH releases start with 2000
 * Alpha builds start with 1000
+* Beta internal builds start with 3000
 * Beta builds start with 100
-* Beta internal builds start with 200
+* Release internal builds start with 500
 * Release builds start with 0
 
 This helps us identify the channel when looking at bug reports and analytics. If we see 3.2.112, we know that was a beta version.
