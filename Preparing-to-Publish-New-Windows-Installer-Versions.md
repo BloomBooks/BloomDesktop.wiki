@@ -34,7 +34,8 @@ This configuration only needs its build counter reset to 1000. It will start emi
 
 All it needs is what the previous beta had, plus:
 * build number reset to 0
-* channel property argument to msbuild set to ""
+* channel property argument to msbuild set to "" (That's a literal pair of empty quotes, /property:channel="".)
+* Make /property:BuildConfigurationID in the MsBuild build step match the actual configuration.
 
 ### Beta Internal and Beta Publish
 This is the one that takes time:
@@ -43,6 +44,7 @@ This is the one that takes time:
 * appropriate channel property argument to msbuild (e.g. "beta" or "betaInternal")
 * every dependency tagged with a new tag, so that dependency changes will be ignored unless we explicitly include them
 * pointing at the new version branch
+* Make /property:BuildConfigurationID in the MsBuild build step match the actual configuration.
 
 There are three approaches you might follow to make the needed configurations. One approach would be to start from scratch and make the TeamCity configurations you need. That'd be error prone and waste of time. A second approach is to take the existing configuration of the same channel, and modify it for the new channel. The downside of this is that if the build steps have changed in the version you are promoting from alpha to beta, or beta to release, you'll need to copy those in on by one. That's error prone.
 
