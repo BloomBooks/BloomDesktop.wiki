@@ -35,7 +35,6 @@ This configuration only needs its build counter reset to 1000. It will start emi
 All it needs is what the previous beta had, plus:
 * build number reset to 0
 * channel property argument to msbuild set to "" (That's a literal pair of empty quotes, /property:channel="".)
-* Make /property:BuildConfigurationID in the MsBuild build step match the actual configuration.
 
 ### Beta Internal and Beta Publish
 This is the one that takes time:
@@ -44,7 +43,6 @@ This is the one that takes time:
 * appropriate channel property argument to msbuild (e.g. "beta" or "betaInternal")
 * every dependency tagged with a new tag, so that dependency changes will be ignored unless we explicitly include them
 * pointing at the new version branch
-* Make /property:BuildConfigurationID in the MsBuild build step match the actual configuration.
 
 There are three approaches you might follow to make the needed configurations. One approach would be to start from scratch and make the TeamCity configurations you need. That'd be error prone and waste of time. A second approach is to take the existing configuration of the same channel, and modify it for the new channel. The downside of this is that if the build steps have changed in the version you are promoting from alpha to beta, or beta to release, you'll need to copy those in on by one. That's error prone.
 
@@ -70,7 +68,6 @@ Adding a tag is sufficient to prevent a build from being deleted by automatic cl
 
 If you're reusing an existing Stable Release Publish TC Configuration, the msbuild parameters are already correct. They should be:
 
-    /property:BuildConfigurationID=Bloom_ReleasePublish
     /property:channel=""
 
 ## Build Version
@@ -83,13 +80,14 @@ Once you've added a branch tag for the new beta, make sure to commit to master a
 
 ## Summary
 Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to relese, 3.7 to beta, and make master 3.8:
+(subsequently edited...)
 
 1. Move Bloom 3.5 Publish Release build to Retirement
 2. Rename Bloom 3.6 Publish - BETA to Bloom 3.6 Publish Release (and set ID Bloom36Publish)
 3. in Bloom 3.6 Publish Release,
 
     * Set build counter to 0.
-    * In fourth build step (MSBuild), set /property:channel to "" and /property:BuildConfigurationID=Bloom36Publish
+    * In fourth build step (MSBuild), set /property:channel to ""
   
 4. Create branch 3.7 from current master. Run npm shrinkwrap. Commit and push to origin. On master, do a null merge (git merge -s ours Version3.7) so future merges will not pull the shrinkwrap file into master.
 
@@ -101,13 +99,13 @@ Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to reles
     * Set build counter to 200
     * Alter all dependencies to 'latest build with label bloom-3.7'
     * Remove automatic build triggers
-    * In fourth build step (MSBuild), set /property:channel=BetaInternal and /property:BuildConfigurationID=Bloom_Publish_Beta
+    * In fourth build step (MSBuild), set /property:channel=BetaInternal
     * Change Version control settings so it builds from 3.7 branch
 8. Generate modified getDependencies for Windows and Linux in 3.7 branch, check in, then do null merge so these changes do NOT get merged into master. Push.
 9. Copy Bloom BETA internal 3.7 to Publish/Bloom 3.7 Publish - BETA and set ID to Bloom_Publish_Beta3_7
 10. In Bloom 3.7 Publish - BETA
     * Set build-counter to 100
-    * In fourth build step (MSBuild), set /property:channel=Beta and /property:BuildConfigurationID="Bloom_Publish_Beta3_7"
+    * In fourth build step (MSBuild), set /property:channel=Beta
 11. In Bloom-master-continuous, reset build counter to 1000.
 12. Modify Bloom.proj so version number is 3.8. Commit and push. (If a build is happening already, cancel it to prevent a new 3.7.1000)
 13. Kick of all builds and debug
