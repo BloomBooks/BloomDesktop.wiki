@@ -17,6 +17,7 @@ These will be shorter-lived channels, hopefully:
 * Geckofx60 builds start with 5000
 * CS (Complex Script) builds start with 6000
 * CSInternal builds start with 7000
+* CSBetaInternal builds start with 8000
 
 This helps us identify the channel when looking at bug reports and analytics. If we see 3.2.112, we know that was a beta version.
 
