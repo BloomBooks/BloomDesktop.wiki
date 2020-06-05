@@ -14,10 +14,10 @@ The build number comes from one of the several Teamcity configurations that buil
 * Release builds start with 0
 
 These will be shorter-lived channels, hopefully:
-* Geckofx60 builds start with 5000
+* Geckofx60 builds start with 5000 (Obsolete)
 * CS (Complex Script) builds start with 6000
 * CSInternal builds start with 7000
-* CSBetaInternal builds start with 8000
+* CSBetaInternal builds start with 8000 (Obsolete)
 
 This helps us identify the channel when looking at bug reports and analytics. If we see 3.2.112, we know that was a beta version.
 
