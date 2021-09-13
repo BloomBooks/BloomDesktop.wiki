@@ -86,6 +86,18 @@ Check the build/build.csproj file and ensure that the version number is set corr
     <CreateProperty Value="3.3.$(BuildCounter)">
 
 Once you've added a branch tag for the new beta, make sure to commit to master an updated assembly.cs and build.csproj for the next version.
+## Summary: new Beta Internal
+Here is the full series of steps I (JohnT) plan to do as we are ready to start the test plan for 5.1 and need 5.1 beta internal to test:
+1. Create the 5.1 branch from master and push it.
+1A. Update master to know that it is now 5.2.
+2. Disable the TC Bloom05.0-BetaInternal-Continuous build. (If anything more gets pushed to 5.0, we don't want it on the Beta Internal channel.)
+2A. Create the TC build Bloom-5.1-BetaInternal-Continuous by copying default continuous
+3. Turn off continuous build trigger for now in the new config.
+4. Make a new version control that pulls from the 5.1 branch and install it in the new config.
+5. Set the msbuild param to betaInternal
+6. Set the build counter to 3000
+7. Make a 5.1 tag for each dependency and set the new config to get that version of each
+
 
 ## Summary
 Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to relese, 3.7 to beta, and make master 3.8:
