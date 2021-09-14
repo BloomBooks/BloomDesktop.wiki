@@ -92,11 +92,10 @@ Here is the full series of steps I (JohnT) plan to do as we are ready to start t
 1. Update TC master branch config to set build number to 1000.
 1. Update master to know that it is now 5.2, and push that. Change in two places...check previous similar update or Bloom.proj and AssemblyInfo.cs.
 1. Pause the TC Bloom5.0-BetaInternal-Continuous build. (If anything more gets pushed to 5.0, we don't want it on the Beta Internal channel.)
-1. Create the TC build Bloom-5.1-BetaInternal-Continuous by copying default continuous
+1. Create the TC build Bloom-5.1-BetaInternal-Continuous by copying default continuous. Set build counter to 3000.
 1. Pause the new config for now.
 1. Make a new version control that pulls from the 5.1 branch and install it in the new config. (Change the existing one, when you save it will ask about making a copy, say yes.)
 1. Set the msbuild param to BetaInternal
-1. Set the build counter to 3000
 1. Make a 5.1 tag for each dependency and set the new config to get that version of each
 1. Under parameters, change "minor" from 0 to 1. (Check, should already be right after copying default continuous.)
 1. Also under parameters, change chanel to BetaInternal.
