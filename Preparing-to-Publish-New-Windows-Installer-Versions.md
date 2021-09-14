@@ -96,6 +96,8 @@ Here is the full series of steps I (JohnT) plan to do as we are ready to start t
 1. Pause the new config for now.
 1. Make a new version control that pulls from the 5.1 branch and install it in the new config. (Change the existing one, when you save it will ask about making a copy, say yes.)
 1. Remove artifact paths from general settings and update description.
+1. Under build steps, change yarn step to not upgrade b-p and comical.
+1. Remove build steps for publishing version file and release notes.
 1. Make a 5.1 tag for each dependency and set the new config to get that version of each
 1. Under parameters, change "minor" from 0 to 1. (Check, should already be right after copying default continuous.)
 1. Also under parameters, change channel to BetaInternal (in two different parameters... one of them may not need to exist).
