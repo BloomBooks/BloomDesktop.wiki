@@ -101,7 +101,8 @@ Here is the full series of steps I (JohnT) plan to do as we are ready to start t
 1. Under parameters, change "minor" from 0 to 1. (Check, should already be right after copying default continuous.)
 1. Also under parameters, change chanel to BetaInternal.
 1. Compare side by side with old Beta internal, make sure all diffs are intentional.
-1. Unpause
+1. Unpause 5.1.
+1. Archive 5.0 BetaInternal
 1. Update getDependencies-windows.sh on Version5.1 branch.
 
 
