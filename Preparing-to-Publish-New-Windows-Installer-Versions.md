@@ -89,20 +89,20 @@ Once you've added a branch tag for the new beta, make sure to commit to master a
 ## Summary: new Beta Internal
 Here is the full series of steps I (JohnT) plan to do as we are ready to start the test plan for 5.1 and need 5.1 beta internal to test:
 1. Create the 5.1 branch from master and push it.
-1A. Update TC default config to set build number to 1000.
-1B. Update master to know that it is now 5.2, and push that. Change in two places...check previous similar update or Bloom.proj and AssemblyInfo.cs.
-2. Pause the TC Bloom5.0-BetaInternal-Continuous build. (If anything more gets pushed to 5.0, we don't want it on the Beta Internal channel.)
-2A. Create the TC build Bloom-5.1-BetaInternal-Continuous by copying default continuous
-3. Pause the new config for now.
-4. Make a new version control that pulls from the 5.1 branch and install it in the new config. (Change the existing one, when you save it will ask about making a copy, say yes.)
-5. Set the msbuild param to BetaInternal
-6. Set the build counter to 3000
-7. Make a 5.1 tag for each dependency and set the new config to get that version of each
-8. Under parameters, change "minor" from 0 to 1. (Check, should already be right after copying default continuous.)
-9. Also under parameters, change chanel to BetaInternal.
-10. Compare side by side with old Beta internal, make sure all diffs are intentional.
-11. Unpause
-12. Update getDependencies-windows.sh on Version5.1 branch.
+1. Update TC default config to set build number to 1000.
+1. Update master to know that it is now 5.2, and push that. Change in two places...check previous similar update or Bloom.proj and AssemblyInfo.cs.
+1. Pause the TC Bloom5.0-BetaInternal-Continuous build. (If anything more gets pushed to 5.0, we don't want it on the Beta Internal channel.)
+1. Create the TC build Bloom-5.1-BetaInternal-Continuous by copying default continuous
+1. Pause the new config for now.
+1. Make a new version control that pulls from the 5.1 branch and install it in the new config. (Change the existing one, when you save it will ask about making a copy, say yes.)
+1. Set the msbuild param to BetaInternal
+1. Set the build counter to 3000
+1. Make a 5.1 tag for each dependency and set the new config to get that version of each
+1. Under parameters, change "minor" from 0 to 1. (Check, should already be right after copying default continuous.)
+1. Also under parameters, change chanel to BetaInternal.
+1. Compare side by side with old Beta internal, make sure all diffs are intentional.
+1. Unpause
+1. Update getDependencies-windows.sh on Version5.1 branch.
 
 
 ## Summary
