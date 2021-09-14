@@ -101,6 +101,7 @@ Here is the full series of steps I (JohnT) plan to do as we are ready to start t
 1. Make a 5.1 tag for each dependency and set the new config to get that version of each
 1. Under parameters, change "minor" from 0 to 1. (Check, should already be right after copying default continuous.)
 1. Also under parameters, change channel to BetaInternal (in two different parameters... one of them may not need to exist).
+1. Remove all triggers except VCS and Help.
 1. Compare side by side with old Beta internal, make sure all diffs are intentional.
 1. Unpause 5.1.
 1. Archive 5.0 BetaInternal
