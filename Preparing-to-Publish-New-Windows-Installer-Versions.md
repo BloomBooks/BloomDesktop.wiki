@@ -101,6 +101,7 @@ Here is the full series of steps I (JohnT) plan to do as we are ready to start t
 9. Also under parameters, change chanel to BetaInternal.
 10. Compare side by side with old Beta internal, make sure all diffs are intentional.
 11. Unpause
+12. Update getDependencies-windows.sh on Version5.1 branch.
 
 
 ## Summary
