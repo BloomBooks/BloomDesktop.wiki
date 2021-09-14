@@ -89,7 +89,7 @@ Once you've added a branch tag for the new beta, make sure to commit to master a
 ## Summary: new Beta Internal
 Here is the full series of steps I (JohnT) plan to do as we are ready to start the test plan for 5.1 and need 5.1 beta internal to test:
 1. Create the 5.1 branch from master and push it.
-1A. Update default config to reset build number to 1000.
+1A. Update TC default config to set build number to 1000.
 1B. Update master to know that it is now 5.2, and push that. Change in two places...check previous similar update or Bloom.proj and AssemblyInfo.cs.
 2. Pause the TC Bloom5.0-BetaInternal-Continuous build. (If anything more gets pushed to 5.0, we don't want it on the Beta Internal channel.)
 2A. Create the TC build Bloom-5.1-BetaInternal-Continuous by copying default continuous
