@@ -104,7 +104,7 @@ Here is the full series of steps I (JohnT) plan to do as we are ready to start t
 1. Remove all triggers except VCS and Help.
 1. Compare side by side with old Beta internal, make sure all diffs are intentional.
 1. Unpause 5.1.
-1. Archive 5.0 BetaInternal
+1. Archive 5.0 BetaInternal (move it to the Bloom/Retirement project).
 1. Update getDependencies-windows.sh on Version5.1 branch.
 
 
