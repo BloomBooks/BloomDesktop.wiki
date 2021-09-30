@@ -1,9 +1,9 @@
 # Channels and Version Numbers
-There are normally 3 versions of Bloom active at any one time: Release, Beta, and Alpha. Release and Beta versions live on branches named after their version number; the branch names do not reflect the state they are in. So for example today Bloom 3.5, branch name "Version3.5", just went from beta to release; this did not involve any changes in the source repository at all; the graduation from beta to release happens by virtue of a single parameter, channel, given as an argument to MSBUILD on TeamCity. That change effects things like the installer name, where it shows up on the download page, and what update channel it is on (more below on channels). The alpha version is just the master branch. It is built continuously; testers get updates about 20 minutes after a fix/feature branch is merged into master.
+There are normally 5 versions of Bloom active at any one time: Release, ReleaseInternal, Beta, BetaInternal, and Alpha. Non-master/alpha versions live on branches named after their version number; the branch names do not reflect the state they are in. E.g. Bloom 3.5, branch name "Version3.5", can go from beta to release without any changes in the source repository at all; the graduation from beta to release happens by virtue of changes in TeamCity, primarily a parameter called channel. That change affects things like the installer name, where it shows up on the download page, and what update channel it is on (more below on channels). The alpha version is just the master branch. It and internal channels are built continuously; testers get updates about 25 minutes after a fix/feature branch is merged.
 
 Bloom's version numbers are major.minor.build.  Bloom doesn't have an api, it isn't a library, so we don't stick to a semver way of numbering.
 
-The major.minor part needs to be updated in the build/build.proj file. 
+The major.minor part needs to be updated in the build/Bloom.proj file and src/BloomExe/Properties/AssemblyInfo.cs. 
 
 The build number comes from one of the several Teamcity configurations that build and publish installers:
 * SHRP (SIL-LEAD) and REACH releases start with 2000
