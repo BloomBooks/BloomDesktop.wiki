@@ -6,23 +6,23 @@ Bloom's version numbers are major.minor.build.  Bloom doesn't have an api, it is
 The major.minor part needs to be updated in the build/Bloom.proj file and src/BloomExe/Properties/AssemblyInfo.cs. 
 
 The build number comes from one of the several Teamcity configurations that build and publish installers:
-* SHRP (SIL-LEAD) and REACH releases start with 2000
+* ~SHRP (SIL-LEAD) and REACH releases start with 2000~
 * Alpha builds start with 1000
-* Beta internal builds start with 3000
+* BetaInternal builds start with 3000
 * Beta builds start with 100
-* Release internal builds start with 500
+* ReleaseInternal builds start with 500
 * Release builds start with 0
 
-These will be shorter-lived channels, hopefully:
-* Geckofx60 builds start with 5000 (Obsolete)
-* CS (Complex Script) builds start with 6000
-* CSInternal builds start with 7000
-* CSBetaInternal builds start with 8000 (Obsolete)
+Obsolete, shorter-lived channels:
+* ~Geckofx60 builds start with 5000~
+* ~CS (Complex Script) builds start with 6000~
+* ~CSInternal builds start with 7000~
+* ~CSBetaInternal builds start with 8000~
 
 This helps us identify the channel when looking at bug reports and analytics. If we see 3.2.112, we know that was a beta version.
 
 # Publishing a new build of an existing version
-If you're just pushing out a bug fix on a version+channel that already has a Teamcity Configuration, you usually don't have to do anything except run the configuration. Teamcity will automatically increment the build number, compile, test, make full and delta nuget packages, push them to S3, and update the web site. However, you should check the dependencies: if for example you want to push out a fix that was made in libpalaso, you may need to move the "bloom-x.y" tag on the libpalaso build configuration in order to get it into the new build.
+If you're just pushing out a bug fix on a version+channel that already has a Teamcity Configuration, you usually don't have to do anything except run the configuration. Teamcity will automatically increment the build number, compile, test, make full and delta nuget packages, push them to S3, and update the web site. However, you may need to check the dependencies: if, for example, you want to push out a fix that was made in libpalaso, you may need to move the "bloom-x.y" tag on the libpalaso build configuration in order to get it into the new build.
 
 # Setting up a Teamcity Configuration to publish a new release
 When we do a new release, we need to promote the alpha and beta:
@@ -34,7 +34,7 @@ To do this, we have (as of this writing) three TeamCity configurations that need
 
 ### Continuous 
 
-This configuration only needs its build counter reset to 1000. It will start emitting builds with the new versinon number by virtue of an update build.csproj commit. (Make sure you change the version number in build/Bloom.proj and commit before you do this!)
+This configuration only needs its build counter reset to 1000. It will start emitting builds with the new versinon number by virtue of an update build.csproj commit. (Make sure you change the version number in build/Bloom.proj and src/BloomExe/Properties/AssemblyInfo.cs and commit before you do this!)
 
 ### Release Publish 
 
@@ -81,13 +81,14 @@ If you're reusing an existing Stable Release Publish TC Configuration, the msbui
 
 ## Build Version
 
-Check the build/build.csproj file and ensure that the version number is set correctly:
+Check the build/Bloom.csproj file and ensure that the version number is set correctly:
 
-    <CreateProperty Value="3.3.$(BuildCounter)">
+    <CreateProperty Value="5.2.$(BuildCounter)">
 
 Once you've added a branch tag for the new beta, make sure to commit to master an updated assembly.cs and build.csproj for the next version.
-## Summary: new Beta Internal
-Here is the full series of steps I (JohnT) plan to do as we are ready to start the test plan for 5.1 and need 5.1 beta internal to test:
+
+## Summary: new Beta Internal, Sept 2021
+Here is the full series of steps JohnT and Andrew did as we are ready to start the test plan for 5.1 and need 5.1 beta internal to test:
 1. Create the 5.1 branch from master and push it.
 1. Update TC master branch config to set build number to 1000.
 1. Update TC master branch config build parameters to set minor version number to "2".
@@ -109,34 +110,3 @@ Here is the full series of steps I (JohnT) plan to do as we are ready to start t
 1. Update getDependencies-windows.sh on Version5.1 branch.
 
 
-## Summary
-Here is the full series of steps I (JohnT) plan to do as we promote 3.6 to relese, 3.7 to beta, and make master 3.8:
-(subsequently edited...)
-
-1. Move Bloom 3.5 Publish Release build to Retirement
-2. Rename Bloom 3.6 Publish - BETA to Bloom 3.6 Publish Release (and set ID Bloom36Publish)
-3. in Bloom 3.6 Publish Release,
-
-    * Set build counter to 0.
-    * In fourth build step (MSBuild), set /property:channel to ""
-  
-4. Create branch 3.7 from current master. Run npm shrinkwrap. Commit and push to origin. On master, do a null merge (git merge -s ours Version3.7) so future merges will not pull the shrinkwrap file into master.
-
-5. Move Bloom BETA Internal 3.6 to Retirement
-6. Copy Bloom-Default-Continuous to Bloom BETA internal 3.7. Adjust build ID to Bloom_Publish_Beta.
-7. For each dependency of Bloom BETA internal 3.7, create a label bloom-3.7 on the latest build
-8. In Bloom BETA internal 3.7.
-
-    * Set build counter to 200
-    * Alter all dependencies to 'latest build with label bloom-3.7'
-    * Remove automatic build triggers
-    * In fourth build step (MSBuild), set /property:channel=BetaInternal
-    * Change Version control settings so it builds from 3.7 branch
-8. Generate modified getDependencies for Windows and Linux in 3.7 branch, check in, then do null merge so these changes do NOT get merged into master. Push.
-9. Copy Bloom BETA internal 3.7 to Publish/Bloom 3.7 Publish - BETA and set ID to Bloom_Publish_Beta3_7
-10. In Bloom 3.7 Publish - BETA
-    * Set build-counter to 100
-    * In fourth build step (MSBuild), set /property:channel=Beta
-11. In Bloom-master-continuous, reset build counter to 1000.
-12. Modify Bloom.proj so version number is 3.8. Commit and push. (If a build is happening already, cancel it to prevent a new 3.7.1000)
-13. Kick of all builds and debug
