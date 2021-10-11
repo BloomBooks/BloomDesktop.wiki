@@ -70,9 +70,27 @@ We don't use the "pin" feature exactly, as that isn't specific to Bloom or to a 
 
 Adding a tag is sufficient to prevent a build from being deleted by automatic cleanup, as long as the project (and its parents) don't override the cleanup rule specified in the root of our TeamCity Projects tree, "Prevent dependency artifacts cleanup"
 
-## parameters
+## Parameters
 
+### Configuration Parameters
+Used to create the ReleaseNotes.md and version json (latest.%channel%.json) for the published channels (Release, Beta, Alpha). These files are published to S3 bucket version.bloomlibrary.org and consumed by bloomlibrary.org.
+- channel 
+  - unfortunately duplicated in System Properties -- see below 
+  - ...but with an important difference: here, Release must be "Release". Below, Release must be <empty>.
+  - This one is used as a label and filename fragment.
+- major
+  - major version number, unfortunately duplicated in files and needs changing when, for example, the default build gets promoted
+- minor
+  - minor version number, unfortunately duplicated in files and needs changing when, for example, the default build gets promoted
 
+### System Properties
+
+- system.channel
+  - Used by the Squirrel installer system.
+  - Important! Release must be <empty>. Other channels have their names, e.g. "Alpha".
+- system.SharedBuildDir
+  - The shared directory on the build agents where all agents can access the same installer and delta files from a common place.
+  - Default in Bloom.proj is "Z:" but current builds set it to "\\10.1.1.11\BuildShare" which proved to be more stable.
 
 ## Build Version
 
