@@ -34,7 +34,7 @@ To do this, we have (as of this writing) three TeamCity configurations that need
 
 ### Continuous 
 
-This configuration only needs its build counter reset to 1000. It will start emitting builds with the new versinon number by virtue of an update build.csproj commit. (Make sure you change the version number in build/Bloom.proj and src/BloomExe/Properties/AssemblyInfo.cs and commit before you do this!)
+This configuration only needs its build counter reset to 1000. It will start emitting builds with the new versinon number by virtue of an update Bloom.proj commit. (Make sure you change the version number in build/Bloom.proj and src/BloomExe/Properties/AssemblyInfo.cs and commit before you do this!)
 
 ### Release Publish 
 
@@ -42,7 +42,7 @@ All it needs is what the previous beta had, plus:
 * build number reset to 0
 * channel property argument to msbuild set to "" (That's a literal pair of empty quotes, /property:channel="".)
 
-### Beta Internal and Beta Publish
+### BetaInternal and Beta Publish
 This is the one that takes time:
 * same build steps and dependencies as Continuous 
 * appropriate starting build numbers (e.g. 100 or 200)
