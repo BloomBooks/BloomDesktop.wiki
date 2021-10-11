@@ -87,7 +87,8 @@ Used to create the ReleaseNotes.md and version json (latest.%channel%.json) for 
 
 - system.channel
   - Used by the Squirrel installer system.
-  - Important! Release must be <empty>. Other channels have their names, e.g. "Alpha".
+  - Important! Release must be <empty>. Thus program and file names are "Bloom" rather than "BloomRelease".
+  - Other channels have their names, e.g. "Alpha".
 - system.SharedBuildDir
   - The shared directory on the build agents where all agents can access the same installer and delta files from a common place.
   - Default in Bloom.proj is "Z:" but current builds set it to "\\10.1.1.11\BuildShare" which proved to be more stable.
