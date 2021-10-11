@@ -81,14 +81,22 @@ If you're reusing an existing Stable Release Publish TC Configuration, the msbui
 
 ## Build Version
 
-Check the build/Bloom.csproj file and ensure that the version number is set correctly:
+Once you've added a VersionX.X branch for the new beta, make sure to commit to master an updated build/Bloom.proj and AssemblyInfo.cs for the next version.
 
-    <CreateProperty Value="5.2.$(BuildCounter)">
+build/Bloom.proj:
 
-Once you've added a branch tag for the new beta, make sure to commit to master an updated assembly.cs and build.csproj for the next version.
+	<CreateProperty Value="5.2.$(BuildCounter)">
+	  <Output PropertyName="Version" TaskParameter="Value"/>
+	</CreateProperty>
+
+BloomExe/Properties/AssemblyInfo.cs:
+
+	[assembly: AssemblyVersion("5.2.000.0")]
+	[assembly: AssemblyFileVersion("5.2.000.0")]
+	[assembly: AssemblyInformationalVersion("5.2.000.0")]
 
 ## Summary: new Beta Internal, Sept 2021
-Here is the full series of steps JohnT and Andrew did as we are ready to start the test plan for 5.1 and need 5.1 beta internal to test:
+Here is the full series of steps JohnT and Andrew did as we are ready to start the test plan for 5.1 and need 5.1 BetaInternal to test:
 1. Create the 5.1 branch from master and push it.
 1. Update TC master branch config to set build number to 1000.
 1. Update TC master branch config build parameters to set minor version number to "2".
