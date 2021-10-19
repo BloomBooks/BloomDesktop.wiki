@@ -1,3 +1,9 @@
+Note, some of the following is out of date, particularly regarding the msbuild parameters and downloadPointers files.
+
+
+***
+
+
 Bloom supports multiple _channels_, such as _alpha_, _beta_, _release_. We can also create channels for enterprise users so that their users are upgraded only when the enterprise decides it is time to do so.
 
 Bloom uses [Squirrel](https://github.com/Squirrel/Squirrel.Windows) to create nuget-based installers.  It also provides delta updates that Bloom automatically installs. These are built on SIL's TeamCity server, which uses _configurations_ to describe parameters for individual builds. One of those parameters specifies the name of the channel that the configuration is building. This page describes a few things about setting up a new TC configuration in order to start a new channel.
