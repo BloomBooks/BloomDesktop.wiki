@@ -131,4 +131,7 @@ Here is the full series of steps JohnT and Andrew did as we are ready to start t
 1. Archive 5.0 BetaInternal (move it to the Bloom/Retirement project).
 1. Update getDependencies-windows.sh on Version5.1 branch.
 
-
+And a little later, we realized that we missed an important step in the release process which is only tangentially related to TeamCity:
+- Alpha builds on TeamCity always get the latest npm dependencies (bloom-player and comicaljs).
+- All other builds only get whatever is in the yarn.lock file.
+- So when moving a version from alpha to beta{internal}, it is important to make sure the yarn.lock has the desired version of the dependencies.
