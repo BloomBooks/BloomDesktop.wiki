@@ -1,9 +1,3 @@
-Welcome to the BloomDesktop wiki!
+10/2021
 
-[Workflow](https://github.com/BloomBooks/BloomDesktop/wiki/Workflow)
-
-[Coding Standard](https://github.com/BloomBooks/BloomDesktop/wiki/Coding-Standard)
-
-[Pre-merge builds](https://github.com/BloomBooks/BloomDesktop/wiki/Pre-merge-builds-of-GitHub-pull-requests)
-
-[Building Linux packages](https://github.com/BloomBooks/BloomDesktop/wiki/Building-Linux-packages-for-Bloom)
+Moved to https://drive.google.com/drive/u/0/folders/1jfuHBWdQlj0beCVNwBZx8pvZ4bnLUtbo
